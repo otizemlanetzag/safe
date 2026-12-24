@@ -35,6 +35,7 @@ large_error: db "SAFE: source file exceeds the 1 MiB bootstrap limit.", 10
 large_error_len: equ $ - large_error
 tab_char: db 9
 lf_char: db 10
+newline_escape: db 92, 110
 
 ; Token labels
 t_eof: db "EOF",0
@@ -238,9 +239,8 @@ _start:
     mov ebx, 1
     inc r14
     mov rdi, t_newline
-    mov rsi, r12
-    add rsi, r15
-    mov rdx, rbx
+    mov rsi, newline_escape
+    mov edx, 2
     call emit_token
     jmp .lex_loop
 
