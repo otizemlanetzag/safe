@@ -520,7 +520,8 @@ _start:
     mov rdx, rbx
     call emit_token
     inc r14
-    mov dword [rel had_error], 1
+    mov rax, had_error
+    mov dword [rax], 1
     jmp .lex_loop
 
 .emit_eof:
