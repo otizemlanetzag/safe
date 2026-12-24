@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-COMPILER="\${1:-./build/safe}"
+COMPILER="${1:-./build/safe}"
 OUTPUT="$(mktemp)"
 trap 'rm -f "$OUTPUT"' EXIT
 
