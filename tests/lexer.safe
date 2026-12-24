@@ -1,0 +1,3 @@
+var count = 12
+if count >= 2 \ count += 1 \ next
+"lexer fixture"
