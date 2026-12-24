@@ -3,6 +3,19 @@
 ; Identifiers are ASCII for now. String contents are treated as raw UTF-8 bytes.
 ; Escape-sequence semantics are intentionally not interpreted yet.
 
+%macro TRY_KW 3
+    cmp rbx, %3
+    jne %%not_match
+    lea rsi, [rel %1]
+    mov rdi, r15
+    mov rcx, %3
+    repe cmpsb
+    jne %%not_match
+    lea rdi, [rel %2]
+    jmp .emit_identifier
+%%not_match:
+%endmacro
+
 %define SYS_read   0
 %define SYS_write  1
 %define SYS_open   2
@@ -597,16 +610,3 @@ kw_else:      db "else"
 kw_while:     db "while"
 kw_for:       db "for"
 kw_next:      db "next"
-
-%macro TRY_KW 3
-    cmp rbx, %3
-    jne %%not_match
-    lea rsi, [rel %1]
-    mov rdi, r15
-    mov rcx, %3
-    repe cmpsb
-    jne %%not_match
-    lea rdi, [rel %2]
-    jmp .emit_identifier
-%%not_match:
-%endmacro
