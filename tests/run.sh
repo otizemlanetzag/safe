@@ -20,6 +20,13 @@ check_token IDENTIFIER count
 check_token EQUAL =
 check_token INTEGER 12
 check_token KW_IF if
+check_token KW_ELSE else
+check_token KW_WHILE while
+check_token KW_FOR for
+check_token KW_IN in
+check_token KW_PERMANENT permanent
+check_token KW_GARBAGE garbage
+check_token KW_COMPILE compile
 check_token GREATER_EQUAL '>='
 check_token BACKSLASH '\'
 check_token PLUS_EQUAL '+='
