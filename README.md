@@ -27,7 +27,7 @@ The first working frontend milestone is a token-dump mode:
 build/safe --tokens tests/lexer.safe
 ```
 
-Each output line contains a token type, a tab, and the exact source bytes for that token. Newlines are emitted as `NEWLINE` tokens. The lexer recognizes the current reserved words, ASCII identifiers, decimal integer literals, quoted strings, the language's currently listed punctuation, and common one- and two-character operators.
+Each output line contains a token type, a tab, and the exact source bytes for that token. Newlines are emitted as `NEWLINE` tokens with a visible `\\n` spelling. The lexer recognizes the current reserved words, ASCII identifiers, decimal integer literals, quoted strings, the language's currently listed punctuation, and common one- and two-character operators.
 
 The bootstrap lexer currently has these deliberate limits:
 
