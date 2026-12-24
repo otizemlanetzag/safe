@@ -1,3 +1,8 @@
 var count = 12
-if count >= 2 \ count += 1 \ next
+if count >= 2 \ count += 1 \ else \ count -= 1 \ next
+while count > 0 \ count -= 1 \ next
+for count \ count += 1 \ next
+item in items \ print(item) \ next
+permanent [count]
+garbage in compile
 "lexer fixture"
