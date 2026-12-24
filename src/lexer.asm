@@ -6,12 +6,12 @@
 %macro TRY_KW 3
     cmp rbx, %3
     jne %%not_match
-    lea rsi, [rel %1]
+    mov rsi, %1
     mov rdi, r15
     mov rcx, %3
     repe cmpsb
     jne %%not_match
-    lea rdi, [rel %2]
+    mov rdi, %2
     jmp .emit_identifier
 %%not_match:
 %endmacro
@@ -146,7 +146,8 @@ _start:
 
     mov r12, source_buffer
     xor r14d, r14d
-    mov dword [rel had_error], 0
+    mov rax, had_error
+    mov dword [rax], 0
     jmp .lex_loop
 
 .usage:
@@ -351,7 +352,8 @@ _start:
     add rsi, r15
     mov rdx, rbx
     call emit_token
-    mov dword [rel had_error], 1
+    mov rax, had_error
+    mov dword [rax], 1
     jmp .lex_loop
 
 ; Operators and delimiters. Two-character operators are checked first.
@@ -527,7 +529,8 @@ _start:
     add rsi, r14
     xor edx, edx
     call emit_token
-    mov edi, [rel had_error]
+    mov rax, had_error
+    mov edi, [rax]
     jmp exit_process
 
 ; Emit: TOKEN_NAME<TAB>original_lexeme<LF>
