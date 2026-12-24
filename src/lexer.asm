@@ -131,7 +131,7 @@ _start:
     ; Read at most BUFFER_CAP bytes.
     xor eax, eax
     mov rdi, rbx
-    lea rsi, [rel source_buffer]
+    mov rsi, source_buffer
     mov edx, BUFFER_CAP
     syscall
     test rax, rax
@@ -144,14 +144,14 @@ _start:
     mov rdi, rbx
     syscall
 
-    lea r12, [rel source_buffer]
+    mov r12, source_buffer
     xor r14d, r14d
     mov dword [rel had_error], 0
     jmp .lex_loop
 
 .usage:
     mov rdi, 1
-    lea rsi, [rel usage_msg]
+    mov rsi, usage_msg
     mov edx, usage_len
     call write_all
     xor edi, edi
@@ -159,7 +159,7 @@ _start:
 
 .open_failed:
     mov rdi, 2
-    lea rsi, [rel open_error]
+    mov rsi, open_error
     mov edx, open_error_len
     call write_all
     mov edi, 1
@@ -170,7 +170,7 @@ _start:
     mov rdi, rbx
     syscall
     mov rdi, 2
-    lea rsi, [rel read_error]
+    mov rsi, read_error
     mov edx, read_error_len
     call write_all
     mov edi, 1
@@ -181,7 +181,7 @@ _start:
     mov rdi, rbx
     syscall
     mov rdi, 2
-    lea rsi, [rel large_error]
+    mov rsi, large_error
     mov edx, large_error_len
     call write_all
     mov edi, 1
@@ -236,7 +236,7 @@ _start:
     mov r15, r14
     mov ebx, 1
     inc r14
-    lea rdi, [rel t_newline]
+    mov rdi, t_newline
     mov rsi, r12
     add rsi, r15
     mov rdx, rbx
@@ -287,7 +287,7 @@ _start:
     TRY_KW kw_while, t_kw_while, 5
     TRY_KW kw_for, t_kw_for, 3
     TRY_KW kw_next, t_kw_next, 4
-    lea rdi, [rel t_identifier]
+    mov rdi, t_identifier
     jmp .emit_identifier
 
 .emit_identifier:
@@ -313,7 +313,7 @@ _start:
 .number_done:
     mov rbx, r14
     sub rbx, r15
-    lea rdi, [rel t_integer]
+    mov rdi, t_integer
     mov rsi, r12
     add rsi, r15
     mov rdx, rbx
@@ -337,7 +337,7 @@ _start:
     inc r14
     mov rbx, r14
     sub rbx, r15
-    lea rdi, [rel t_string]
+    mov rdi, t_string
     mov rsi, r12
     add rsi, r15
     mov rdx, rbx
@@ -346,7 +346,7 @@ _start:
 .unterminated_string:
     mov rbx, r14
     sub rbx, r15
-    lea rdi, [rel t_bad_string]
+    mov rdi, t_bad_string
     mov rsi, r12
     add rsi, r15
     mov rdx, rbx
@@ -401,105 +401,105 @@ _start:
     jmp .bad_byte
 
 .op_equal:
-    lea rdi, [rel t_equal]
+    mov rdi, t_equal
     cmp r14, r13
     jae .operator_emit
     cmp byte [r12 + r14 + 1], '='
     jne .operator_emit
-    lea rdi, [rel t_equal_equal]
+    mov rdi, t_equal_equal
     inc ebx
     jmp .operator_emit
 .op_bang:
-    lea rdi, [rel t_bang]
+    mov rdi, t_bang
     cmp r14, r13
     jae .operator_emit
     cmp byte [r12 + r14 + 1], '='
     jne .operator_emit
-    lea rdi, [rel t_not_equal]
+    mov rdi, t_not_equal
     inc ebx
     jmp .operator_emit
 .op_less:
-    lea rdi, [rel t_less]
+    mov rdi, t_less
     cmp r14, r13
     jae .operator_emit
     cmp byte [r12 + r14 + 1], '='
     jne .operator_emit
-    lea rdi, [rel t_less_equal]
+    mov rdi, t_less_equal
     inc ebx
     jmp .operator_emit
 .op_greater:
-    lea rdi, [rel t_greater]
+    mov rdi, t_greater
     cmp r14, r13
     jae .operator_emit
     cmp byte [r12 + r14 + 1], '='
     jne .operator_emit
-    lea rdi, [rel t_greater_equal]
+    mov rdi, t_greater_equal
     inc ebx
     jmp .operator_emit
 .op_plus:
-    lea rdi, [rel t_plus]
+    mov rdi, t_plus
     cmp r14, r13
     jae .operator_emit
     cmp byte [r12 + r14 + 1], '='
     jne .operator_emit
-    lea rdi, [rel t_plus_equal]
+    mov rdi, t_plus_equal
     inc ebx
     jmp .operator_emit
 .op_minus:
-    lea rdi, [rel t_minus]
+    mov rdi, t_minus
     cmp r14, r13
     jae .operator_emit
     cmp byte [r12 + r14 + 1], '='
     jne .operator_emit
-    lea rdi, [rel t_minus_equal]
+    mov rdi, t_minus_equal
     inc ebx
     jmp .operator_emit
 .op_star:
-    lea rdi, [rel t_star]
+    mov rdi, t_star
     cmp r14, r13
     jae .operator_emit
     cmp byte [r12 + r14 + 1], '='
     jne .operator_emit
-    lea rdi, [rel t_star_equal]
+    mov rdi, t_star_equal
     inc ebx
     jmp .operator_emit
 .op_slash:
-    lea rdi, [rel t_slash]
+    mov rdi, t_slash
     cmp r14, r13
     jae .operator_emit
     cmp byte [r12 + r14 + 1], '='
     jne .operator_emit
-    lea rdi, [rel t_slash_equal]
+    mov rdi, t_slash_equal
     inc ebx
     jmp .operator_emit
 .op_percent:
-    lea rdi, [rel t_percent]
+    mov rdi, t_percent
     cmp r14, r13
     jae .operator_emit
     cmp byte [r12 + r14 + 1], '='
     jne .operator_emit
-    lea rdi, [rel t_percent_equal]
+    mov rdi, t_percent_equal
     inc ebx
     jmp .operator_emit
-.op_lbrace:    lea rdi, [rel t_lbrace]    ; fall through
+.op_lbrace:    mov rdi, t_lbrace    ; fall through
     jmp .operator_emit
-.op_rbrace:    lea rdi, [rel t_rbrace]
+.op_rbrace:    mov rdi, t_rbrace
     jmp .operator_emit
-.op_lbracket:  lea rdi, [rel t_lbracket]
+.op_lbracket:  mov rdi, t_lbracket
     jmp .operator_emit
-.op_rbracket:  lea rdi, [rel t_rbracket]
+.op_rbracket:  mov rdi, t_rbracket
     jmp .operator_emit
-.op_lparen:    lea rdi, [rel t_lparen]
+.op_lparen:    mov rdi, t_lparen
     jmp .operator_emit
-.op_rparen:    lea rdi, [rel t_rparen]
+.op_rparen:    mov rdi, t_rparen
     jmp .operator_emit
-.op_comma:     lea rdi, [rel t_comma]
+.op_comma:     mov rdi, t_comma
     jmp .operator_emit
-.op_dot:       lea rdi, [rel t_dot]
+.op_dot:       mov rdi, t_dot
     jmp .operator_emit
-.op_backslash: lea rdi, [rel t_backslash]
+.op_backslash: mov rdi, t_backslash
     jmp .operator_emit
-.op_colon:     lea rdi, [rel t_colon]
+.op_colon:     mov rdi, t_colon
     jmp .operator_emit
 
 .operator_emit:
@@ -512,7 +512,7 @@ _start:
 
 .bad_byte:
     mov ebx, 1
-    lea rdi, [rel t_bad_byte]
+    mov rdi, t_bad_byte
     mov rsi, r12
     add rsi, r15
     mov rdx, rbx
@@ -522,7 +522,7 @@ _start:
     jmp .lex_loop
 
 .emit_eof:
-    lea rdi, [rel t_eof]
+    mov rdi, t_eof
     mov rsi, r12
     add rsi, r14
     xor edx, edx
@@ -552,7 +552,7 @@ emit_token:
     mov rsi, r12
     call write_all
     mov rdi, 1
-    lea rsi, [rel tab_char]
+    mov rsi, tab_char
     mov edx, 1
     call write_all
     mov rdi, 1
@@ -560,7 +560,7 @@ emit_token:
     mov rdx, r14
     call write_all
     mov rdi, 1
-    lea rsi, [rel lf_char]
+    mov rsi, lf_char
     mov edx, 1
     call write_all
     pop r15
